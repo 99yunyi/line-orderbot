@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: line-order-bot
+    env: python
+    region: singapore        # 台灣最近的節點
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --bind 0.0.0.0:$PORT
+
+    envVars:
+      - key: LINE_CHANNEL_ACCESS_TOKEN
+        sync: false           # 部署時手動填入
+      - key: LINE_CHANNEL_SECRET
+        sync: false
+      - key: LINEPAY_CHANNEL_ID
+        sync: false
+      - key: LINEPAY_CHANNEL_SECRET
+        sync: false
+      - key: BASE_URL
+        sync: false           # 填入 https://<你的服務>.onrender.com
+      - key: LINEPAY_SANDBOX
+        value: "true"         # 正式上線前改為 false
+      - key: DB_PATH
+        value: "/tmp/orders.db"
